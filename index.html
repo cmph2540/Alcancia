@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ahorro Inteligente</title>
+    <!-- CSS Principal -->
+    <link rel="stylesheet" href="styles/main.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navegación Principal -->
+    <nav class="main-nav" id="mainNav">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <span class="logo-icon">💰</span>
+                <span class="logo-text">AhorroInteligente</span>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#inicio" class="nav-link active" data-page="inicio">Inicio</a></li>
+                <li><a href="#metas" class="nav-link" data-page="metas">Mis Metas</a></li>
+                <li><a href="#estadisticas" class="nav-link" data-page="estadisticas">Estadísticas</a></li>
+                <li><a href="#configuracion" class="nav-link" data-page="configuracion">Configuración</a></li>
+            </ul>
+            <button class="nav-toggle" id="navToggle" aria-label="Menú">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Contenido Principal -->
+    <main class="main-content">
+        <!-- Página de Inicio -->
+        <section id="inicio" class="page active">
+            <div class="welcome-section">
+                <h1>¡Bienvenido a tu Ahorro Inteligente!</h1>
+                <p class="subtitle">Cada pequeño ahorro te acerca a tus metas</p>
+                <div class="motivational-quote" id="motivationalQuote">
+                    <p>"El hábito del ahorro es la base de la libertad financiera"</p>
+                </div>
+            </div>
+
+            <!-- Resumen Rápido -->
+            <div class="dashboard-summary">
+                <div class="summary-card">
+                    <span class="summary-icon">💰</span>
+                    <h3>Total Ahorrado</h3>
+                    <p class="summary-value" id="totalSaved">$0</p>
+                </div>
+                <div class="summary-card">
+                    <span class="summary-icon">📊</span>
+                    <h3>Progreso</h3>
+                    <p class="summary-value" id="progressPercent">0%</p>
+                </div>
+                <div class="summary-card">
+                    <span class="summary-icon">🔥</span>
+                    <h3>Racha</h3>
+                    <p class="summary-value" id="streakDays">0 días</p>
+                </div>
+            </div>
+
+            <!-- Alcancía Principal -->
+            <div class="piggy-bank-container">
+                <button class="piggy-bank" id="piggyBank" type="button" aria-label="Ir a mis metas de ahorro">
+                    <span class="sr-only">Ir a mis metas de ahorro</span>
+                    <svg class="piggy-art" viewBox="0 0 260 190" role="img" aria-label="Alcancía rosada">
+                        <defs><clipPath id="piggyClip"><path d="M47 93c0-42 35-67 84-67 51 0 84 28 84 68v27c0 31-25 49-72 49H105c-36 0-58-18-58-48V93Z"/></clipPath></defs>
+                        <path class="piggy-svg-tail" d="M210 93c31-21 34 20 13 16-13-2-8-20 4-12"/>
+                        <path class="piggy-svg-leg" d="M82 155v17m24-12v12m63-12v12m23-18v18"/>
+                        <path class="piggy-svg-ear" d="M78 47 91 16l27 27M162 39l27-23 10 36"/>
+                        <path class="piggy-svg-body" d="M47 93c0-42 35-67 84-67 51 0 84 28 84 68v27c0 31-25 49-72 49H105c-36 0-58-18-58-48V93Z"/>
+                        <rect class="piggy-svg-progress" id="progressFill" x="48" y="158" width="170" height="0" clip-path="url(#piggyClip)"/>
+                        <path class="piggy-svg-slot" d="M118 42h28"/>
+                        <g class="piggy-eye-group">
+                            <circle class="piggy-eye" cx="101" cy="79" r="11"/>
+                            <circle class="piggy-pupil" cx="103" cy="78" r="5"/>
+                            <circle class="piggy-eye-shine" cx="105" cy="76" r="1.8"/>
+                        </g>
+                        <g class="piggy-eye-group">
+                            <circle class="piggy-eye" cx="161" cy="79" r="11"/>
+                            <circle class="piggy-pupil" cx="163" cy="78" r="5"/>
+                            <circle class="piggy-eye-shine" cx="165" cy="76" r="1.8"/>
+                        </g>
+                        <ellipse class="piggy-snout" cx="132" cy="119" rx="37" ry="24"/>
+                        <ellipse class="piggy-nostril" cx="119" cy="119" rx="4" ry="7"/><ellipse class="piggy-nostril" cx="145" cy="119" rx="4" ry="7"/>
+                        <circle class="piggy-svg-cheek" cx="84" cy="119" r="10"/><circle class="piggy-svg-cheek" cx="180" cy="119" r="10"/>
+                        <circle class="piggy-svg-coin" cx="132" cy="11" r="14"/><text x="132" y="16" text-anchor="middle">$</text>
+                    </svg>
+                </button>
+                <p class="piggy-label">¡Toca la alcancía para ahorrar!</p>
+            </div>
+
+            <!-- Opciones de Ahorro Diario -->
+            <div class="daily-options" id="dailyOptions">
+                <h2>Opciones de Ahorro de Hoy</h2>
+                <div class="options-grid" id="optionsGrid">
+                    <!-- Generado por JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Página de Metas -->
+        <section id="metas" class="page">
+            <div class="page-header">
+                <h2>Mis Metas</h2>
+                <button class="btn-primary" id="addGoalBtn">+ Nueva Meta</button>
+            </div>
+            <div class="goals-grid" id="goalsGrid">
+                <!-- Generado por JavaScript -->
+            </div>
+        </section>
+
+        <!-- Página de Estadísticas -->
+        <section id="estadisticas" class="page">
+            <div class="page-header">
+                <h2>Estadísticas</h2>
+            </div>
+            <div class="stats-container">
+                <div class="stats-grid" id="statsGrid">
+                    <div class="stat-card">
+                        <h3>Total Ahorrado</h3>
+                        <p class="stat-value" id="statTotal">$0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Promedio Diario</h3>
+                        <p class="stat-value" id="statAverage">$0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Mayor Ahorro</h3>
+                        <p class="stat-value" id="statMax">$0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Días Restantes</h3>
+                        <p class="stat-value" id="statDaysLeft">0</p>
+                    </div>
+                </div>
+                <!-- Calendario de Actividad -->
+                <div class="calendar-container">
+                    <h3>Calendario de Ahorro</h3>
+                    <div class="calendar-grid" id="calendarGrid">
+                        <!-- Generado por JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Página de Configuración -->
+        <section id="configuracion" class="page">
+            <div class="page-header">
+                <h2>Configuración</h2>
+            </div>
+            <div class="settings-container">
+                <div class="setting-group">
+                    <h3>Temas</h3>
+                    <div class="theme-options">
+                        <button class="theme-btn" data-theme="light">☀️ Claro</button>
+                        <button class="theme-btn" data-theme="dark">🌙 Oscuro</button>
+                        <button class="theme-btn" data-theme="auto">🔄 Automático</button>
+                    </div>
+                </div>
+                <div class="setting-group">
+                    <h3>Sonidos</h3>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="soundToggle" checked>
+                        <span class="toggle-slider"></span>
+                        <span>Activar sonidos</span>
+                    </label>
+                </div>
+                <div class="setting-group">
+                    <h3>Recordatorios</h3>
+                    <div class="reminder-settings">
+                        <label>
+                            Hora:
+                            <input type="time" id="reminderTime" value="09:00">
+                        </label>
+                        <label>
+                            Frecuencia:
+                            <select id="reminderFrequency">
+                                <option value="daily">Diario</option>
+                                <option value="weekly">Semanal</option>
+                            </select>
+                        </label>
+                    </div>
+                </div>
+                <div class="setting-group">
+                    <h3>Datos</h3>
+                    <div class="data-actions">
+                        <button class="btn-secondary" id="exportData">📤 Exportar Datos</button>
+                        <button class="btn-secondary" id="importData">📥 Importar Respaldo</button>
+                        <button class="btn-danger" id="resetApp">🗑️ Reiniciar Aplicación</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal para crear/editar metas -->
+    <div class="modal" id="goalModal">
+        <div class="modal-content">
+            <span class="modal-close">&times;</span>
+            <h2 id="modalTitle">Nueva Meta</h2>
+            <form id="goalForm">
+                <div class="form-group">
+                    <label for="goalName">Nombre de la Meta</label>
+                    <input type="text" id="goalName" placeholder="Ej: Viaje a la playa" required>
+                </div>
+                <div class="form-group">
+                    <label for="goalTarget">Valor Objetivo ($)</label>
+                    <input type="number" id="goalTarget" placeholder="100000" required min="1">
+                </div>
+                <div class="form-group">
+                    <label for="goalDays">Días Disponibles</label>
+                    <input type="number" id="goalDays" placeholder="40" required min="1">
+                </div>
+                <div class="form-group">
+                    <label for="goalColor">Color</label>
+                    <input type="color" id="goalColor" value="#4CAF50">
+                </div>
+                <div class="form-group">
+                    <label for="goalIcon">Icono</label>
+                    <select id="goalIcon">
+                        <option value="🏖️">🏖️ Playa</option>
+                        <option value="🏠">🏠 Casa</option>
+                        <option value="🚗">🚗 Carro</option>
+                        <option value="💎">💎 Joya</option>
+                        <option value="🎓">🎓 Educación</option>
+                        <option value="🌴">🌴 Aventura</option>
+                        <option value="💰">💰 Ahorro</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-primary">Guardar Meta</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- JavaScript Modular -->
+    <script type="module" src="js/app.js"></script>
+</body>
+</html>
